@@ -15,51 +15,48 @@
 
 ## 本书概述
 
-What is Vibe Coding? "Vibe coding" is a playful approach to development that relies on high-level prompting. You give broad instructions, accept AI suggestions, and focus on the overall "vibe" of the project rather than implementation details.
+什么是“氛围编程”（Vibe Coding）？
 
-AI is transforming software development, shifting programmers from writing code to collaborating with AI in an intent-driven workflow. Vibe coding—a prompt-first, exploratory approach where you describe what you want in natural language and let a large language model fill in the blanks—represents a radical shift in the developer's role from writing code todirecting it. However, vibe coding comes with a serious caveat: Like a high-speed exploratory vehicle, it can take you off the beaten path quickly. Beyond Vibe Coding: From Coder to AI-Era Developer explores how AI-powered coding assistants like GitHub Copilot and OpenAI Codex are reshaping the way we build software, from automating routine coding tasks to influencing architecture and design decisions.
+“氛围编程”是一种以高级提示为基础的趣味性开发方式。你只需给出宽泛的指令，接受 AI 的建议，并专注于项目的整体“氛围”，而非具体的实现细节。
 
-Written by Addy Osmani, this guide provides developers, tech leads, and organizations with practical strategies to integrate AI into their workflows effectively. Learn how to formulate clear goals and constraints for the AI, review AI-generated code critically, and integrate those pieces into a coherent whole. Whether you're adopting AI tools today or preparing for the future of software engineering, this book offers insights and hands-on examples to keep your skills sharp in this evolving landscape.
+AI 正在改变软件开发：程序员的角色正从亲手编写代码，转变为与 AI 协作，采用以意图驱动的工作流程。“氛围编程”——这种以提示为先、探索式的开发方法，让你用自然语言描述想要的功能，由大型语言模型自动填补空白——标志着开发者角色发生根本性转变：从“写代码”变为“指导代码”。然而，“氛围编程”也伴随着一个严重警告：它就像一辆高速探索车，可能迅速将你带离既定轨道。
 
-* Understand how AI-assisted development is reshaping programming
+《超越氛围编程：从程序员到 AI 时代开发者》一书探讨了 GitHub Copilot 和 OpenAI Codex 等 AI 编程助手如何重塑我们的软件构建方式——从自动化日常编码任务，到影响架构与设计决策。
 
-* Master techniques for refining, validating, and debugging AI-generated code, and understand how and why LLM generations can go wrong
+本书由 Addy Osmani 撰写，为开发者、技术负责人及组织提供了将 AI 有效融入工作流的实用策略。你将学习如何为 AI 制定清晰的目标与约束条件，批判性地审查 AI 生成的代码，并将其整合成一个连贯的整体。无论你是今天就开始采用 AI 工具，还是为软件工程的未来做准备，本书都通过深入见解和实操示例，助你在不断演变的技术环境中保持竞争力。
 
-* Explore multiagent coding systems and AI-driven software workflows
-
-* Future-proof your career by adapting to AI's growing role in development
+了解 AI 辅助开发如何重塑编程
+* 掌握优化、验证和调试 AI 生成代码的技巧，理解大语言模型（LLM）输出出错的原因与机制
+* 探索多智能体编码系统与 AI 驱动的软件工作流
+* 通过适应 AI 在开发中日益增长的作用，为职业生涯做好面向未来的准备
 
 **关于本书**
 
-Software development exists on a spectrum today – from rapid prototyping with vibe coding that embraces the "vibe" of AI collaboration, to disciplined AI-assisted engineering that weaves artificial intelligence strategically into every phase of the software development lifecycle. This book is your guide to navigating that entire spectrum with intention and expertise.
+如今，软件开发存在于一个光谱之上——一端是采用“氛围编程”（vibe coding）进行快速原型设计，拥抱与 AI 协作的“氛围”；另一端则是纪律严明的 AI 辅助工程，将人工智能战略性地融入软件开发生命周期的每个阶段。本书将引导你以明确的意图和专业能力，游刃有余地驾驭这一完整光谱。
 
-Vibe coding represents one end: the art of collaborating with AI for rapid iteration, exploration, and creative problem-solving. It's about harnessing AI's speed to compress the distance between vision and working prototype, perfect for experimentation and learning new domains. But vibe coding is not reckless abandon – it's a skill that requires knowing when to let AI take the lead and when to step back in.
+“氛围编程”代表光谱的一端：它是一门与 AI 协作的艺术，用于快速迭代、探索和创造性地解决问题。其核心在于利用 AI 的速度，大幅缩短从构想到可运行原型之间的距离，非常适合实验和学习新领域。但“氛围编程”并非放任自流——它是一种技能，要求你清楚何时让 AI 主导，何时亲自介入。
 
-AI-assisted engineering occupies the other end: a disciplined methodology for integrating AI throughout serious software development under clear constraints and quality gates. It's about leveraging AI while maintaining the rigor, security, and maintainability that production systems demand.
+AI 辅助工程则位于光谱的另一端：这是一种严谨的方法论，旨在在清晰的约束条件和质量关卡下，将 AI 整合进严肃的软件开发全过程。它强调在利用 AI 的同时，保持生产系统所必需的严谨性、安全性和可维护性。
 
-The reality? Most experienced developers operate fluidly across this spectrum, choosing their approach based on context, constraints, and consequences. This book teaches you to do the same.
+现实情况是？大多数经验丰富的开发者都能灵活地在这条光谱上移动，根据具体情境、约束条件和潜在后果选择合适的方法。本书将教会你如何做到这一点。
 
-If you've been building software for years, you'll discover how to harness AI's capabilities without surrendering the judgment and craft that make you valuable. You'll learn to delegate mechanical work while elevating your role to architect, curator, and strategic decision-maker. Whether you're rapidly prototyping a weekend project or architecting enterprise systems, you'll know exactly where on the spectrum to operate.
+如果你已拥有多年软件开发经验，你将学会如何在不放弃自身判断力与工匠精神的前提下，充分发挥 AI 的能力。你将学会将机械性工作委派出去，同时将自身角色提升为架构师、策展人和战略决策者。无论你是在周末快速构建一个原型项目，还是设计企业级系统，你都将清楚自己应处在这条光谱的哪个位置。
 
-If you're feeling the friction between having bold ideas and implementing them, this book shows you how AI can dramatically reduce that gap - but only when wielded with the right mindset and techniques.
+如果你正感受到宏大创意与实际实现之间的摩擦，本书将向你展示 AI 如何显著缩小这一差距——但前提是，你必须以正确的思维模式和技术加以运用。
 
-This isn't a beginner's programming guide. While AI makes coding more accessible, using it effectively still demands the engineering judgment that comes from experience. Think of this as advanced training for developers ready to evolve beyond traditional keyboard-driven programming toward a new paradigm of human-AI collaboration.
+本书并非面向初学者的编程入门指南。尽管 AI 使编程变得更加普及，但要高效使用它，依然需要源自实践经验的工程判断力。不妨将本书视为面向开发者的高阶训练，帮助你超越传统的键盘驱动式编程，迈向人机协作的新范式。
 
-You'll explore how different domains and project phases call for different approaches along the spectrum. Learn when vibe coding accelerates innovation and when AI-assisted engineering ensures reliability. Understand how to structure teams and maintain code quality when a single engineer can produce what once required entire teams. Master the art of prompt engineering, code curation, and the crucial skill of knowing when to trust AI and when to take back control.
+你将探索不同领域和项目阶段如何需要光谱上不同的方法。学会在何时使用“氛围编程”加速创新，又在何时依靠 AI 辅助工程确保可靠性。理解当一名工程师如今能完成过去整个团队的工作量时，该如何组织团队并维持代码质量。掌握提示工程（prompt engineering）、代码策展（code curation）的艺术，以及一项关键技能：知道何时信任 AI，何时重新掌控主动权。
 
-The future belongs to developers who can fluidly navigate this spectrum - those who know how to collaborate with AI while remaining irreplaceably human. Your ability to design systems, empathize with users, and make nuanced judgment calls that align software with reality will only become more valuable, not less.
-
-You'll explore how different domains and project phases call for different approaches along the spectrum. Learn when vibe coding accelerates innovation and when AI-assisted engineering ensures reliability. Understand how to structure teams and maintain code quality when a single engineer can produce what once required entire teams. Master the art of prompt engineering, code curation, and the crucial skill of knowing when to trust AI and when to take back control.
-
-The future belongs to developers who can fluidly navigate this spectrum - those who know how to collaborate with AI while remaining irreplaceably human. Your ability to design systems, empathize with users, and make nuanced judgment calls that align software with reality will only become more valuable, not less.
+未来属于那些能够自如穿梭于这一光谱之上的开发者——他们懂得如何与 AI 协作，同时始终保持不可替代的人性特质。你设计系统的能力、共情用户的能力，以及做出精细判断、使软件与现实对齐的能力，只会变得愈发珍贵，而非贬值。
 
 ## 作者简介
 
-Addy Osmani is a senior engineering leader at Google, where he works on developer experience, performance, and AI-powered software development tools. He has 25 years of industry experience building web technologies and has authored multiple books on software engineering best practices.
+Addy Osmani 是 Google 的高级工程负责人，专注于开发者体验、性能优化以及 AI 驱动的软件开发工具。他在 Web 技术领域拥有 25 年的行业经验，并撰写了多本关于软件工程最佳实践的著作。
 
-Addy has worked extensively with AI-driven developer tools, testing and evaluating emerging platforms like Cursor, Cline, Copilot, Bolt, v0, Lovable, and Claude Code. His writing on AI-assisted software development has influenced thousands of developers, and his leadership at Google Chrome has helped shape the future of web performance and AI-augmented developer workflows.
+Addy 广泛使用过各类 AI 驱动的开发者工具，测试并评估了 Cursor、Cline、Copilot、Bolt、v0、Lovable 和 Claude Code 等新兴平台。他关于 AI 辅助软件开发的文章影响了成千上万的开发者，而他在 Google Chrome 团队的领导工作，也帮助塑造了 Web 性能和 AI 增强型开发者工作流的未来。
 
-This book distills his deep expertise in software engineering and his hands-on experience with AI-powered coding assistants, offering developers practical strategies to integrate AI into their daily workflow and adapt to the rapidly changing landscape of software development.
+本书凝聚了他在软件工程领域的深厚专业知识，以及他与 AI 编程助手的一线实践经验，为开发者提供了切实可行的策略，帮助他们将 AI 融入日常开发工作流，并适应软件开发领域日新月异的变化。
 
 ## 本书相关
 
