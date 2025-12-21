@@ -1,0 +1,118 @@
+
+AI 驱动原型设计的一大优势在于其迭代闭环：你可以先生成初始版本，再通过与 AI 交互持续优化。你无需手动修改代码，只需告诉 AI 你希望如何调整（参见图 6-1）。尽管我倡导一种比纯粹“凭感觉即兴编码”（seat-of-the-pants vibe coding）更审慎、更负责的实践方式，但这种快速反馈循环，无疑是原型阶段值得积极拥抱的核心价值。
+
+\myGraphic{0.3}{content/part2/chapter6/images/1.png}{图 6-1　迭代式原型优化流程：初始提示生成基础原型，开发者反馈驱动后续多轮改进，通过人机协同不断产出更趋完善的解决方案。}
+
+大多数 AI 原型设计工具均支持请求历史记录或上下文记忆功能，这极具实用价值。这意味着 AI 能记住你应用的目标、前期的指令与已生成的代码结构，因此你无需在每次交互时重复解释整个背景。这种上下文持续性（context persistence），正是“氛围式编程”（vibe-coding）环境的标志性特征：你与 AI 的对话本身，即构成了开发过程的日志与演进轨迹。
+
+以下是一个典型的迭代优化流程示例：
+
+\begin{itemize}
+\item
+步骤 1：初始生成
+
+你输入一条自然语言提示，启动原型构建：
+
+\begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
+生成一个基础的记账应用，包含用于添加支出的表单，以及用于列出所有支出的表格。
+\end{Verbatim}
+
+\item
+步骤 2：审查与运行代码
+
+你获取 AI 生成的代码并本地运行。功能可能已基本可用，但很快发现若干可优化点——例如：界面虽能工作，但样式过于简朴；或表格目前不支持按金额/日期排序。
+
+\item
+步骤 3：细化提示，驱动改进
+
+你返回 AI，提供更具体的增强指令。例如：
+
+\begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
+让支出列表支持按金额或日期排序。
+\end{Verbatim}
+
+AI 可能据此修改代码，加入原生排序逻辑，或引入支持可排序表格的第三方库。
+
+\begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
+添加一些色彩样式，或许可采用现代 CSS 框架。
+\end{Verbatim}
+
+AI 可能集成 Tailwind 或 Bootstrap 等 CSS 框架，也可能仅添加自定义样式，以提升视觉效果。
+
+\begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
+对表单进行校验，确保在未填写名称和金额时无法提交支出。
+\end{Verbatim}
+
+AI 可能添加简单的前端校验逻辑（如 required 属性或 JavaScript 验证）。
+
+每一次提示均会对原型进行修改。由于 AI 理解当前上下文（例如 Cursor 等工具，以及支持连续对话的平台，均会维护代码状态），它通常能将变更准确应用到恰当位置——例如，将校验代码插入表单中，或将表格渲染逻辑重写为支持可排序列的形式。
+
+\item
+步骤 4：重复迭代（Rinse and repeat）
+
+每次优化后，你均需检查结果。若 AI 引入了新问题，或未完全按预期执行，你可通过提示进一步澄清或修正：
+
+\begin{itemize}
+\item
+排序顺序反了，请默认按升序排列。
+
+\item
+新配色方案很好，但请将页眉（header）改为深蓝色，而非黑色。
+\end{itemize}
+\end{itemize}
+
+每次迭代循环都极为迅速——通常仅需数秒处理时间——这意味着你完全可以在一小时内完成十余轮迭代。相较于手动编码并逐一验证每一处变更，AI 驱动的方式显著提速，尤其在涉及大范围调整时（例如整体重设样式或新增功能），优势更为突出。
+
+尤为重要的是，与 AI 协同迭代依赖清晰、准确的沟通。此时，你的提示工程（prompt engineering）能力便成为关键技能。你对所需变更的描述越明确、越具体，AI 正确实现该变更的可能性就越高。例如，说“让它看起来更好看”过于模糊；而如下更具体的提示，则为助手提供了可执行的明确方向：
+
+\begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
+应用浅色主题，页眉使用蓝色，并增大字体尺寸以提升可读性。
+\end{Verbatim}
+
+若你使用的是 Vercel v0 或 Lovable 等具备可视化交互能力的工具，甚至可以直接在 UI 界面上点击某一部分，然后指示：“将此处改为 X”。
+
+下面我们来看一段开发者与 AI 编程助手之间简短的对话式迭代示例：
+
+\begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
+请生成一个 React 待办事项列表（to-do list）组件。它应能显示任务列表，并提供一个文本输入框用于添加新任务。
+\end{Verbatim}
+
+AI 输出一个 React 组件：使用状态（state）管理任务列表，渲染任务列表、输入框及添加按钮。
+
+\begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
+很好。现在让每项任务均可编辑，并添加一个复选框以标记任务为已完成。
+\end{Verbatim}
+
+AI 更新代码：为每项任务渲染复选框与编辑控件，并相应调整状态逻辑。开发者运行应用后发现编辑功能正常，但缺少删除按钮：
+
+\begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
+为每项任务添加删除按钮。
+\end{Verbatim}
+
+AI 在代码中加入删除功能（如 deleteTask 方法及对应按钮）。
+
+\begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
+当前布局略显拥挤。请添加基础 CSS，以增大列表项间距，并适当调大字体。
+\end{Verbatim}
+
+AI 输出 CSS 样式代码——可能以内联 <style> 形式嵌入组件中，也可能作为独立 CSS 片段提供：
+
+\begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
+看起来好多了！
+\end{Verbatim}
+
+此类来回交互可一直持续，直至原型完全契合最初构想。最终，开发者获得了一个功能完备的待办事项应用原型，支持创建（create）、编辑（edit）、完成（complete）和删除（delete）全部核心操作——所有功能均通过自然语言指令与 AI 快速生成的代码协同构建而成。
+
+在整个过程中，请始终牢记：开发者始终是这一过程的主导者（director）。AI 可能提出某种功能实现方式，但是否采纳、是否符合当前目标，最终由你决定。有时 AI 的实现虽技术正确，却未必符合你的预期（例如，它采用了与你设想不同的 UI 方案）。此时，你既可接受该方案（只要不影响原型的核心目标），也可明确指示 AI 切换至你偏好的实现路径。
+
+
+
+
+
+
+
+
+
+
+
+

@@ -249,6 +249,16 @@
 %{ \end   { minted } }
 
 % Def cmake environment
+\NewDocumentEnvironment { javascript } { }
+{ \VerbatimEnvironment
+    \begin { minted } [ linenos=true, frame=single ] { javascript } }
+{ \end   { minted } }
+
+\NewDocumentEnvironment { html } { }
+{ \VerbatimEnvironment
+    \begin { minted } [ linenos=true, frame=single ] { html } }
+{ \end   { minted } }
+
 \NewDocumentEnvironment { cmake } { }
 { \VerbatimEnvironment
     \begin { minted } [ linenos=true, frame=single ] { cmake } }
