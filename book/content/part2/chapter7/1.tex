@@ -1,17 +1,17 @@
 
-每个 Web 应用的开发，都始于项目脚手架（scaffolding）——即构建工具配置、目录结构初始化、依赖项安装等基础设置工作。AI 能够自动化生成大量重复性模板代码（boilerplate），大幅提升这一阶段的效率。现代前端框架通常自带命令行工具（CLI），可一键生成基础项目，但你往往仍需手动配置特定选项，或集成额外库（如状态管理、样式方案、测试框架等）。此时，AI 编程助手便能发挥关键作用：它既可引导你逐步使用 CLI 工具，也可按需为你定制化搭建完整项目结构。
+每个 Web 应用的开发，都始于项目脚手架(scaffolding)——即构建工具配置、目录结构初始化、依赖项安装等基础设置工作。AI 能够自动化生成大量重复性模板代码(boilerplate)，大幅提升这一阶段的效率。现代前端框架通常自带命令行工具(CLI)，可一键生成基础项目，但你往往仍需手动配置特定选项，或集成额外库(如状态管理、样式方案、测试框架等)。此时，AI 编程助手便能发挥关键作用：它既可引导你逐步使用 CLI 工具，也可按需为你定制化搭建完整项目结构。
 
 例如，假设你想启动一个新项目：前端采用 React，后端采用 Express。在没有 AI 辅助的传统流程中，大致步骤如下：
 
 \begin{enumerate}
 \item
-运行 CLI 工具（如 npm create vite@latest）搭建 React 项目；
+运行 CLI 工具(如 npm create vite@latest)搭建 React 项目；
 
 \item
-初始化 Express 应用（例如执行 npm init 并安装 express）；
+初始化 Express 应用(例如执行 npm init 并安装 express)；
 
 \item
-配置开发代理（proxy）或启用跨域资源共享（CORS），使 React 前端能与 Express 后端通信；
+配置开发代理(proxy)或启用跨域资源共享(CORS)，使 React 前端能与 Express 后端通信；
 
 \item
 可选：接入 MongoDB 等数据库，或为简化起见先创建一个 SQLite 文件。
@@ -20,7 +20,7 @@
 而在 Cursor、Cline 等支持 AI 深度集成的现代 IDE 中，你只需用自然语言一次性描述需求：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
-创建一个新项目：前端基于 React（使用 Vite），后端基于 Express。后端需提供一个待办事项（to-do list）的 REST API，并以内存数组作为初始数据存储。请配置前端开发服务器，将 /api/ 请求代理至后端。
+创建一个新项目：前端基于 React(使用 Vite)，后端基于 Express。后端需提供一个待办事项(to-do list)的 REST API，并以内存数组作为初始数据存储。请配置前端开发服务器，将 /api/ 请求代理至后端。
 \end{Verbatim}
 
 具备高级能力的 AI IDE 接收到该指令后，可自动完成以下操作：
@@ -33,16 +33,16 @@
 若具备 Shell 权限，则运行 npm create vite@latest，或直接生成符合 Vite 规范的基础 React 应用结构；
 
 \item
-在 backend 目录中初始化一个简易 Express 服务文件，并定义 /api/todos 路由（返回示例数据）；
+在 backend 目录中初始化一个简易 Express 服务文件，并定义 /api/todos 路由(返回示例数据)；
 
 \item
-为前后端各自生成 package.json，并预置常用脚本（如 dev 同时启动双端）；
+为前后端各自生成 package.json，并预置常用脚本(如 dev 同时启动双端)；
 
 \item
 通过配置 Vite 的 proxy 选项，或生成带 CORS 头的 Express 中间件，打通前后端通信链路。
 \end{itemize}
 
-短短几分钟内，一个具备完整分层结构的全栈应用骨架便已就绪。即便 AI 无法全自动完成全部操作，它也会为你提供精准的代码片段与明确的操作指引（例如：“请将以下代理配置添加到 vite.config.ts 的 server.proxy 字段中”）。这极大节省了机械性配置时间，让你得以立即聚焦于真正有价值的业务功能开发。
+短短几分钟内，一个具备完整分层结构的全栈应用骨架便已就绪。即便 AI 无法全自动完成全部操作，它也会为你提供精准的代码片段与明确的操作指引(例如：“请将以下代理配置添加到 vite.config.ts 的 server.proxy 字段中”)。这极大节省了机械性配置时间，让你得以立即聚焦于真正有价值的业务功能开发。
 
 即使你尚未使用 AI 增强型 IDE，同样可通过 ChatGPT 或其他大模型助手，以“渐进式对话”方式完成搭建：
 
@@ -50,7 +50,7 @@
 我想新建一个 React 应用，该执行哪些命令？
 \end{Verbatim}
 
-AI 可指导你使用最新推荐工具（如 Vite 或 Next.js），并给出具体命令；
+AI 可指导你使用最新推荐工具(如 Vite 或 Next.js)，并给出具体命令；
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
 接下来，请为 Express 服务器创建一个 /api/to-dos 路由。
@@ -62,11 +62,11 @@ AI 会生成完整的 Express 服务代码，你可直接复制粘贴至文件�
 开发时如何让 React 应用调用这个 API？
 \end{Verbatim}
 
-AI 将建议代理配置方案，或说明不使用代理时的完整请求 URL 与调用方式（含 fetch 示例）。
+AI 将建议代理配置方案，或说明不使用代理时的完整请求 URL 与调用方式(含 fetch 示例)。
 
-由此，原本需要反复查阅文档、试错调试的“基础设施搭建”，转变为一场目标清晰的自然语言对话。正如前几章所强调的：意图驱动编程（programming by intent） 的核心在于——你告诉 AI “你想要什么结果”，它来推导并执行达成该结果所需的全部步骤。而项目初始化，正是这一范式最典型、最高效的适用场景。
+由此，原本需要反复查阅文档、试错调试的“基础设施搭建”，转变为一场目标清晰的自然语言对话。正如前几章所强调的：意图驱动编程(programming by intent) 的核心在于——你告诉 AI “你想要什么结果”，它来推导并执行达成该结果所需的全部步骤。而项目初始化，正是这一范式最典型、最高效的适用场景。
 
-在此阶段，务必主动确立你的架构决策权。AI 始终跟随你的引导，而非替代你做判断。架构设计与高层技术选型，始终是人类开发者不可让渡的核心职责：你希望采用单体仓库（monorepo）还是前后端分离的独立仓库？API 风格选择 REST 还是 GraphQL？数据库选用关系型（如 PostgreSQL）还是文档型（如 MongoDB）？
+在此阶段，务必主动确立你的架构决策权。AI 始终跟随你的引导，而非替代你做判断。架构设计与高层技术选型，始终是人类开发者不可让渡的核心职责：你希望采用单体仓库(monorepo)还是前后端分离的独立仓库？API 风格选择 REST 还是 GraphQL？数据库选用关系型(如 PostgreSQL)还是文档型(如 MongoDB)？
 
 一旦你心中已有明确答案，即可向 AI 发出精准指令：
 
@@ -80,9 +80,9 @@ AI 将建议代理配置方案，或说明不使用代理时的完整请求 URL 
 请改用 GraphQL 服务器替代 REST，使用 Apollo Server 实现 /graphql 端点。
 \end{Verbatim}
 
-AI 可能无法一次性完美实现高度复杂的架构（如多租户微服务+事件驱动+分布式事务），但它能高效完成 80\% 的样板工作——包括目录结构、依赖安装、基础配置与初始代码。你只需在此基础上进行审查、调整与增强。
+AI 可能无法一次性完美实现高度复杂的架构(如多租户微服务+事件驱动+分布式事务)，但它能高效完成 80\% 的样板工作——包括目录结构、依赖安装、基础配置与初始代码。你只需在此基础上进行审查、调整与增强。
 
-许多资深开发者习惯使用预设模板（project templates）或脚手架工具（如 create-react-app、plop.js）来加速起步。而 AI 提供了一种更灵活、更动态的替代方案：你无需预先定义所有规则，仅需用自然语言实时表达需求——哪怕项目略有特殊（例如需同时启动三个服务而非常规的前后端二层架构，或希望默认集成 Tailwind CSS 与暗色模式支持），也只需一句提示：“请加入对 Tailwind CSS 的完整预配置，并启用 dark mode 支持”，AI 即可为你生成适配代码。这种“按需定制”的能力，正是 AI 赋能工程效率的深层价值所在。
+许多资深开发者习惯使用预设模板(project templates)或脚手架工具(如 create-react-app、plop.js)来加速起步。而 AI 提供了一种更灵活、更动态的替代方案：你无需预先定义所有规则，仅需用自然语言实时表达需求——哪怕项目略有特殊(例如需同时启动三个服务而非常规的前后端二层架构，或希望默认集成 Tailwind CSS 与暗色模式支持)，也只需一句提示：“请加入对 Tailwind CSS 的完整预配置，并启用 dark mode 支持”，AI 即可为你生成适配代码。这种“按需定制”的能力，正是 AI 赋能工程效率的深层价值所在。
 
 \mySubsubsection{7.1.1}{AI 辅助的前端开发模式}
 
@@ -93,34 +93,34 @@ AI 可能无法一次性完美实现高度复杂的架构（如多租户微服�
 你可以通过清晰描述组件的功能与外观，让 AI 为你创建对应代码。例如：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
-创建一个名为 TodoList 的 React 组件，接收待办事项列表作为输入，并渲染显示；每项应展示标题（title）及一个用于标记完成的复选框（checkbox）。
+创建一个名为 TodoList 的 React 组件，接收待办事项列表作为输入，并渲染显示；每项应展示标题(title)及一个用于标记完成的复选框(checkbox)。
 \end{Verbatim}
 
-AI 将输出一个功能完备的函数式组件，自动处理所需 props 与内部 state（如 useState 管理完成状态）：
+AI 将输出一个功能完备的函数式组件，自动处理所需 props 与内部 state(如 useState 管理完成状态)：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
-创建一个 Vue 组件，实现登录表单，包含用户名（username）和密码（password）输入框，并在提交时通过 $emit 触发携带表单数据的自定义事件。
+创建一个 Vue 组件，实现登录表单，包含用户名(username)和密码(password)输入框，并在提交时通过 $emit 触发携带表单数据的自定义事件。
 \end{Verbatim}
 
-AI 通常会完整输出 <template>、<script setup>（或 Options API 风格）及 <style> 三部分，结构规范、语义清晰。你无需手动编写模板骨架或基础逻辑，即可获得即用型组件——后续只需按需微调样式、交互细节或扩展行为。若你的提示中隐含了交互需求（如“用户未填写时禁用提交按钮”），AI 往往还会主动加入基础校验逻辑或响应式状态管理。
+AI 通常会完整输出 <template>、<script setup>(或 Options API 风格)及 <style> 三部分，结构规范、语义清晰。你无需手动编写模板骨架或基础逻辑，即可获得即用型组件——后续只需按需微调样式、交互细节或扩展行为。若你的提示中隐含了交互需求(如“用户未填写时禁用提交按钮”)，AI 往往还会主动加入基础校验逻辑或响应式状态管理。
 
 \mySamllsubsection{保持组件间一致性至关重要}
 
-若你分多次、独立生成多个组件，可能面临接口不匹配的风险。例如，TodoList 组件期望接收形如 { id: string; title: string; completed: boolean } 的 item 数组，那么所有向其传入数据的父组件（如 App.vue 或 Dashboard.tsx）就必须确保提供符合该 shape 的数据结构。为避免此类问题，你有两种策略：
+若你分多次、独立生成多个组件，可能面临接口不匹配的风险。例如，TodoList 组件期望接收形如 { id: string; title: string; completed: boolean } 的 item 数组，那么所有向其传入数据的父组件(如 App.vue 或 Dashboard.tsx)就必须确保提供符合该 shape 的数据结构。为避免此类问题，你有两种策略：
 
 \begin{itemize}
 \item
-统一生成：在单条提示中同时描述多个组件及其协作关系（例如：“请生成一个 TodoApp 根组件，内含 TodoForm、TodoList 和 TodoStats，并确保它们共享一致的 TodoItem 类型定义”），使 AI 在上下文感知下生成兼容代码；
+统一生成：在单条提示中同时描述多个组件及其协作关系(例如：“请生成一个 TodoApp 根组件，内含 TodoForm、TodoList 和 TodoStats，并确保它们共享一致的 TodoItem 类型定义”)，使 AI 在上下文感知下生成兼容代码；
 
 \item
-人工整合 + AI 辅助修正：先自行组织组件结构，再将不匹配处（如 props 类型错误、事件命名不一致）提交给 AI，提示其：“请修改 TodoForm 的 onSubmit 事件名，使其与 TodoList 所期望的 onAddTodo 事件签名保持一致”。
+人工整合 + AI 辅助修正：先自行组织组件结构，再将不匹配处(如 props 类型错误、事件命名不一致)提交给 AI，提示其：“请修改 TodoForm 的 onSubmit 事件名，使其与 TodoList 所期望的 onAddTodo 事件签名保持一致”。
 \end{itemize}
 
 这种方式既保留了人类对架构的掌控力，又将繁琐的接口对齐工作交由 AI 快速完成，真正实现人机协同增效。
 
 \mySamllsubsection{API 集成与状态管理}
 
-Web 前端通常需要从后端获取数据，并借助 Redux、Context API 或组件级状态（如 useState / ref）进行状态管理。AI 可高效辅助编写这些集成逻辑。例如：
+Web 前端通常需要从后端获取数据，并借助 Redux、Context API 或组件级状态(如 useState / ref)进行状态管理。AI 可高效辅助编写这些集成逻辑。例如：
 
 \begin{itemize}
 \item
@@ -130,9 +130,9 @@ Web 前端通常需要从后端获取数据，并借助 Redux、Context API 或�
 请在 TodoList 中实现一个函数：当用户点击某项的完成复选框时，向 \verb|/api/to-dos/{id}/complete| 发送 POST 请求，并根据响应结果更新本地状态。
 \end{itemize}
 
-AI 能自动生成 React 的 useEffect 钩子或 Vue 的 onMounted 生命周期钩子来触发请求，也能为你生成基于 fetch、Axios 或 SWR/React Query 的 HTTP 调用代码（含错误处理占位）。但你务必人工核验：所生成的 API 路径、请求方法、请求体格式（payload）及响应结构，是否与后端实际实现（或已约定的接口规范）严格一致。
+AI 能自动生成 React 的 useEffect 钩子或 Vue 的 onMounted 生命周期钩子来触发请求，也能为你生成基于 fetch、Axios 或 SWR/React Query 的 HTTP 调用代码(含错误处理占位)。但你务必人工核验：所生成的 API 路径、请求方法、请求体格式(payload)及响应结构，是否与后端实际实现(或已约定的接口规范)严格一致。
 
-若后端尚未开发完成，你完全可同步使用 AI 构建它——我们将在下一小节详述。事实上，借助 AI，前后端开发可并行推进：只要双方对共享接口（如 /api/to-dos 的请求/响应 Schema）保持清晰共识，前端与后端即可相对独立地被描述、生成和验证。
+若后端尚未开发完成，你完全可同步使用 AI 构建它——我们将在下一小节详述。事实上，借助 AI，前后端开发可并行推进：只要双方对共享接口(如 /api/to-dos 的请求/响应 Schema)保持清晰共识，前端与后端即可相对独立地被描述、生成和验证。
 
 \mySamllsubsection{借助 AI 应对前端复杂逻辑}
 
@@ -142,15 +142,15 @@ AI 能自动生成 React 的 useEffect 钩子或 Vue 的 onMounted 生命周期�
 新增功能：当用户勾选某条待办事项的“完成”复选框时，该列表项应以 CSS 渐隐动画淡出，1 秒后从 DOM 中移除。
 \end{Verbatim}
 
-AI 可能生成如下代码：为该项添加 is-completing 类触发动画，配合 setTimeout 在过渡结束后更新 state；同时提供配套 CSS（如 \verb|transition: opacity 0.3s ease-out; opacity: 0;|）。
+AI 可能生成如下代码：为该项添加 is-completing 类触发动画，配合 setTimeout 在过渡结束后更新 state；同时提供配套 CSS(如 \verb|transition: opacity 0.3s ease-out; opacity: 0;|)。
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
-表单中包含一个可选的“备注”字段（notes）。仅当用户勾选“添加备注”复选框时，才显示备注文本域（textarea）。
+表单中包含一个可选的“备注”字段(notes)。仅当用户勾选“添加备注”复选框时，才显示备注文本域(textarea)。
 \end{Verbatim}
 
-AI 将自动修改组件状态（如新增 showNotes: boolean），并在 JSX/Template 中插入条件渲染逻辑（如 \verb|{showNotes && <textarea name="notes" />}|）。
+AI 将自动修改组件状态(如新增 showNotes: boolean)，并在 JSX/Template 中插入条件渲染逻辑(如 \verb|{showNotes && <textarea name="notes" />}|)。
 
-每一项功能均可通过一次自然语言提示独立发起，本质上是你描述 预期的用户体验（UX behavior），AI 负责将其转化为精确、可运行的代码。但切记：每次添加新功能后，务必立即运行并测试，确保其行为与设计意图完全一致——这是保障迭代质量不可省略的关键闭环。
+每一项功能均可通过一次自然语言提示独立发起，本质上是你描述 预期的用户体验(UX behavior)，AI 负责将其转化为精确、可运行的代码。但切记：每次添加新功能后，务必立即运行并测试，确保其行为与设计意图完全一致——这是保障迭代质量不可省略的关键闭环。
 
 \mySamllsubsection{框架专属提示技巧}
 
@@ -158,18 +158,18 @@ AI 将自动修改组件状态（如新增 showNotes: boolean），并在 JSX/Te
 
 \begin{itemize}
 \item
-在 React 中，AI 可能使用钩子（如 useState、useEffect）。请务必核查其是否遵循最佳实践（例如，useEffect 中的依赖数组是否准确）；
+在 React 中，AI 可能使用钩子(如 useState、useEffect)。请务必核查其是否遵循最佳实践(例如，useEffect 中的依赖数组是否准确)；
 
 \item
-在 Vue 中，AI 可能根据训练数据倾向输出 Options API 或 Composition API 风格。若你有明确偏好，请在提示中指明（例如：“请使用 Vue 3 的组合式 API”）；
+在 Vue 中，AI 可能根据训练数据倾向输出 Options API 或 Composition API 风格。若你有明确偏好，请在提示中指明(例如：“请使用 Vue 3 的组合式 API”)；
 
 \item
-在 Angular 中，AI 可生成组件，但 Angular 学习曲线较陡。AI 或可按需生成模板、TypeScript 类及基础服务注入代码，但你很可能需要更多手动操作，或借助 Angular CLI 构建项目结构，再请 AI 填充特定部分（例如表单验证逻辑）。
+在 Angular 中，AI 可生成组件，但 Angular 学习曲线较陡。AI 或可按需生成模板、TypeScript 类及基础服务注入代码，但你很可能需要更多手动操作，或借助 Angular CLI 构建项目结构，再请 AI 填充特定部分(例如表单验证逻辑)。
 \end{itemize}
 
 \mySubsubsection{7.1.2}{AI 辅助的后端/API 开发模式}
 
-现在，我们转向后端开发。借助 AI 构建 Web 应用的服务器端，遵循相似的范式：你描述所需的 API 端点、数据模型和业务逻辑，AI 则生成相应代码。常见的后端组件包括路由处理器（route handlers）、业务逻辑、数据库交互及校验逻辑——AI 可在所有这些环节提供协助。
+现在，我们转向后端开发。借助 AI 构建 Web 应用的服务器端，遵循相似的范式：你描述所需的 API 端点、数据模型和业务逻辑，AI 则生成相应代码。常见的后端组件包括路由处理器(route handlers)、业务逻辑、数据库交互及校验逻辑——AI 可在所有这些环节提供协助。
 
 \mySamllsubsection{实现 API 端点}
 
@@ -179,13 +179,13 @@ AI 将自动修改组件状态（如新增 showNotes: boolean），并在 JSX/Te
 
 \begin{itemize}
 \item
-在 Express 应用中，添加一个 GET /api/to-dos 路由，返回待办事项列表（当前暂存于内存数组中）；
+在 Express 应用中，添加一个 GET /api/to-dos 路由，返回待办事项列表(当前暂存于内存数组中)；
 
 \item
 添加一个 POST /api/to-dos 路由，接收 JSON 请求体，将新待办事项加入列表，并返回包含 ID 的新条目。
 \end{itemize}
 
-AI 将据此生成对应的 Express 路由处理器，例如 app.get('/api/to-dos', ...)。若你已说明使用 Express 并处理 JSON 数据，AI 还可能自动补全所需中间件（如尚未存在）：
+AI 将据此生成对应的 Express 路由处理器，例如 app.get('/api/to-dos', ...)。若你已说明使用 Express 并处理 JSON 数据，AI 还可能自动补全所需中间件(如尚未存在)：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
 app.use(express.json())
@@ -197,21 +197,21 @@ app.use(express.json())
 将 Express 路由拆分为独立的路由器模块。
 \end{Verbatim}
 
-AI 可能将其提取至单独文件（如 routes/todos.js），这正是提升可维护性的良好实践。
+AI 可能将其提取至单独文件(如 routes/todos.js)，这正是提升可维护性的良好实践。
 
 \mySamllsubsection{数据库集成}
 
 原型阶段可使用内存数据，但构建更完整的应用时，你将需要持久化数据库。假设你选择 MongoDB 或 PostgreSQL，可向 AI 发出如下提示：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
-在 Express 应用中集成 MongoDB，并使用 Mongoose。创建一个待办事项（to-do）模型，字段包括：title（字符串类型）、completed（布尔类型）。修改 GET/POST 路由，使其改用数据库操作，而非内存数组。
+在 Express 应用中集成 MongoDB，并使用 Mongoose。创建一个待办事项(to-do)模型，字段包括：title(字符串类型)、completed(布尔类型)。修改 GET/POST 路由，使其改用数据库操作，而非内存数组。
 \end{Verbatim}
 
-AI 可能输出 Mongoose 模型定义，并调整路由处理器以调用数据库方法（例如，GET 使用 Todo.find()，POST 使用 Todo.create()）。类似地，若采用 SQL 数据库，你也可要求 AI 配置 Prisma 或 Sequelize 等 ORM。需注意：你可能需要手动提供配置细节（如数据库连接字符串），因为 AI 无法获知你的实际数据库 URI——这部分需你自行填入，但通用代码（如模型定义、CRUD 封装）将由 AI 完成。
+AI 可能输出 Mongoose 模型定义，并调整路由处理器以调用数据库方法(例如，GET 使用 Todo.find()，POST 使用 Todo.create())。类似地，若采用 SQL 数据库，你也可要求 AI 配置 Prisma 或 Sequelize 等 ORM。需注意：你可能需要手动提供配置细节(如数据库连接字符串)，因为 AI 无法获知你的实际数据库 URI——这部分需你自行填入，但通用代码(如模型定义、CRUD 封装)将由 AI 完成。
 
 \mySamllsubsection{业务逻辑与校验}
 
-若后端存在特定规则（例如：“用户不可删除被标记为‘重要’的待办事项”，或“待办事项标题必须唯一”），你可通过自然语言将其交由 AI 编码实现：
+若后端存在特定规则(例如：“用户不可删除被标记为‘重要’的待办事项”，或“待办事项标题必须唯一”)，你可通过自然语言将其交由 AI 编码实现：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
 为 POST /api/to-dos 路由添加校验：若标题为空或长度超过 100 字符，则拒绝请求，并返回 400 状态码。
@@ -229,35 +229,35 @@ AI 将把该逻辑嵌入 PUT 处理器中。
 
 \mySamllsubsection{使用框架或脚手架}
 
-许多 Web 后端并不直接基于原生 Express 构建，而是采用更高级的框架（如 Node.js 生态中的 NestJS，或 Python 生态中的 Django）。AI 同样可支持这些框架，但对较复杂的任务，你可能需要将其进一步拆解：
+许多 Web 后端并不直接基于原生 Express 构建，而是采用更高级的框架(如 Node.js 生态中的 NestJS，或 Python 生态中的 Django)。AI 同样可支持这些框架，但对较复杂的任务，你可能需要将其进一步拆解：
 
 \begin{itemize}
 \item
-对于 Django（Python），你可提示：
+对于 Django(Python)，你可提示：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
-创建一个待办事项（to-do）Django 模型，字段为 X；并为其生成对应的列表视图（list view）与创建视图（create view）。
+创建一个待办事项(to-do)Django 模型，字段为 X；并为其生成对应的列表视图(list view)与创建视图(create view)。
 \end{Verbatim}
 
-AI 可能输出模型代码；若其上下文识别出你使用的是 Django REST Framework（DRF），还可能一并生成序列化器（serializer）或视图集（viewset）。
+AI 可能输出模型代码；若其上下文识别出你使用的是 Django REST Framework(DRF)，还可能一并生成序列化器(serializer)或视图集(viewset)。
 
 \item
-对于 Ruby on Rails，AI 可协助生成模型（model）和控制器（controller）。此时你或许本就打算使用 Rails 自带的 rails generate scaffold 命令，而 AI 则可作为补充——例如帮你添加校验逻辑、调整路由配置，或编写测试桩。
+对于 Ruby on Rails，AI 可协助生成模型(model)和控制器(controller)。此时你或许本就打算使用 Rails 自带的 rails generate scaffold 命令，而 AI 则可作为补充——例如帮你添加校验逻辑、调整路由配置，或编写测试桩。
 \end{itemize}
 
 AI 模型在不同编程语言与技术栈上的表现能力各不相同，这主要取决于其训练数据中对应技术的覆盖广度与深度。尽管模型理论上可处理任何其训练过程中接触过的语言，但实际效果差异显著。JavaScript、Python 和 Java 等主流语言通常获得更强支持，因其在开源仓库、技术文档及教学资料中占比极高，构成了训练语料的重要部分。
 
-要判断某模型是否真正胜任你所选用的技术栈，唯一可靠的方式是实践评估：从目标语言的基础任务入手（如定义一个类、写一个函数），再逐步提升复杂度（如集成特定 ORM、实现中间件、编写单元测试），以全面衡量其能力边界。重点关注三点：
+要判断某模型是否真正胜任你所选用的技术栈，唯一可靠的方式是实践评估：从目标语言的基础任务入手(如定义一个类、写一个函数)，再逐步提升复杂度(如集成特定 ORM、实现中间件、编写单元测试)，以全面衡量其能力边界。重点关注三点：
 
 \begin{itemize}
 \item
-是否生成符合该语言惯用法（idiomatic）的代码；
+是否生成符合该语言惯用法(idiomatic)的代码；
 
 \item
-是否无需额外说明即可识别常见框架与库（如 React 的 useEffect、Django 的 ModelForm）；
+是否无需额外说明即可识别常见框架与库(如 React 的 useEffect、Django 的 ModelForm)；
 
 \item
-是否能针对该生态推荐恰当的设计模式（如 Rails 中的 Fat Model / Skinny Controller）。
+是否能针对该生态推荐恰当的设计模式(如 Rails 中的 Fat Model / Skinny Controller)。
 \end{itemize}
 
 能力强的表现是建议具备上下文敏感性；能力弱则往往产出泛化、过时甚至不符合规范的代码。
@@ -269,16 +269,16 @@ AI 模型在不同编程语言与技术栈上的表现能力各不相同，这�
 某些端点涉及多个协同步骤，例如：向一张表插入记录后，再向另一张表插入关联记录；或调用外部 API。你只需清晰列出执行顺序，AI 即可为你草拟实现：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
-当新用户注册（POST /api/users）时，创建用户记录，并通过 SendGrid API 发送欢迎邮件。
+当新用户注册(POST /api/users)时，创建用户记录，并通过 SendGrid API 发送欢迎邮件。
 \end{Verbatim}
 
-AI 可生成代码：先通过 ORM（如 Django ORM 或 Prisma）保存用户，再构造 HTTP 请求调用 SendGrid API 并传入正确载荷。你只需填入真实的 API 密钥或微调邮件内容，大部分样板代码已由 AI 完成。
+AI 可生成代码：先通过 ORM(如 Django ORM 或 Prisma)保存用户，再构造 HTTP 请求调用 SendGrid API 并传入正确载荷。你只需填入真实的 API 密钥或微调邮件内容，大部分样板代码已由 AI 完成。
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
-实现一笔资金转账（POST /api/transfer）：从账户 A 扣款，同时向账户 B 入账，确保操作具有原子性（all-or-nothing）。
+实现一笔资金转账(POST /api/transfer)：从账户 A 扣款，同时向账户 B 入账，确保操作具有原子性(all-or-nothing)。
 \end{Verbatim}
 
-若你使用的 ORM 或数据库原生支持事务，AI 可能调用相应机制（如 SQL 的 BEGIN TRANSACTION ... COMMIT/ROLLBACK，或 ORM 提供的 transaction() 方法）。
+若你使用的 ORM 或数据库原生支持事务，AI 可能调用相应机制(如 SQL 的 BEGIN TRANSACTION ... COMMIT/ROLLBACK，或 ORM 提供的 transaction() 方法)。
 
 请务必谨慎审查此类代码的正确性——尤其是事务逻辑，极易出错。不过，AI 往往了解常见陷阱，并可能主动加入防护措施。例如，当被要求实现资金转账端点时，某 AI 生成了如下结构化代码：
 
@@ -325,4 +325,4 @@ POST /api/to-dos — 创建新的待办事项。请求体需为 JSON 格式：{ 
 ……
 \end{Verbatim}
 
-这类文档便于快速查阅，也方便在团队协作中与前端开发者共享。此外，你还可以借助 AI 为 API 端点编写测试用例，使用 Jest 或 Mocha（Node.js）或 PyTest（Python）等测试框架。只需提示：“为待办事项 API 生成测试用例（分别覆盖列表查询、创建操作及校验失败场景）”，AI 即可输出可直接运行并验证的测试代码。
+这类文档便于快速查阅，也方便在团队协作中与前端开发者共享。此外，你还可以借助 AI 为 API 端点编写测试用例，使用 Jest 或 Mocha(Node.js)或 PyTest(Python)等测试框架。只需提示：“为待办事项 API 生成测试用例(分别覆盖列表查询、创建操作及校验失败场景)”，AI 即可输出可直接运行并验证的测试代码。

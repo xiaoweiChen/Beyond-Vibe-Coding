@@ -1,28 +1,28 @@
 
-人类对业务领域的知识在数据库模式设计中至关重要，但人工智能可协助将该设计转化为代码（例如迁移脚本或 ORM 模型）。此外，若你对自身设计的模式尚不明确，也可借助 AI 进行头脑风暴。例如，假设你的应用正从简单的待办事项列表扩展为一个完整的项目管理工具，此时你需要设计多个数据表，如 Projects（项目）、Tasks（任务）、Users（用户）等。你可以向 AI 提问：“一个包含用户、项目和任务的简易项目管理应用需要哪些数据模型？请说明各模型之间的关系。” AI 可能会给出如下建议：
+人类对业务领域的知识在数据库模式设计中至关重要，但人工智能可协助将该设计转化为代码(例如迁移脚本或 ORM 模型)。此外，若你对自身设计的模式尚不明确，也可借助 AI 进行头脑风暴。例如，假设你的应用正从简单的待办事项列表扩展为一个完整的项目管理工具，此时你需要设计多个数据表，如 Projects(项目)、Tasks(任务)、Users(用户)等。你可以向 AI 提问：“一个包含用户、项目和任务的简易项目管理应用需要哪些数据模型？请说明各模型之间的关系。” AI 可能会给出如下建议：
 
 \begin{itemize}
 \item
-User（用户）：id、name、email 等字段
+User(用户)：id、name、email 等字段
 
 \item
-Project（项目）：id、name、owner\_id（外键，引用 User）
+Project(项目)：id、name、owner\_id(外键，引用 User)
 
 \item
-Task（任务）：id、description、project\_id（外键，引用 Project）、assigned\_to（外键，引用 User）、status 等字段
+Task(任务)：id、description、project\_id(外键，引用 Project)、assigned\_to(外键，引用 User)、status 等字段
 \end{itemize}
 
 这些建议未必完全契合你的实际需求，但可为你提供一个有价值的起点。你可在此基础上确认、调整设计方案，再着手实现。
 
-\mySubsubsection{7.2.1}{使用对象关系映射（ORM）}
+\mySubsubsection{7.2.1}{使用对象关系映射(ORM)}
 
 如果你使用像 Prisma、Entity Framework 或 SQLAlchemy 这样的 ORM，可以让 AI 为你生成模型类或模式定义。例如：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
-使用 Sequelize（用于 Node.js），为 User、Project 和 Task 定义带有关联关系的模型：一个 User 拥有多个 Project（One-to-Many），Project 属于某个 User（Many-to-One）；一个 Project 包含多个 Task（One-to-Many），Task 属于某个 Project（Many-to-One）；Task 可以分配给一个 User（Many-to-One）。
+使用 Sequelize(用于 Node.js)，为 User、Project 和 Task 定义带有关联关系的模型：一个 User 拥有多个 Project(One-to-Many)，Project 属于某个 User(Many-to-One)；一个 Project 包含多个 Task(One-to-Many)，Task 属于某个 Project(Many-to-One)；Task 可以分配给一个 User(Many-to-One)。
 \end{Verbatim}
 
-AI 随后会生成相应的 JavaScript/TypeScript 代码，用于定义这些 Sequelize 模型及其关联关系，你可以直接将其集成到你的代码库中。如果 AI 熟悉数据库约束，它甚至可能建议合适的外键设置或级联规则（如 ON DELETE CASCADE）。
+AI 随后会生成相应的 JavaScript/TypeScript 代码，用于定义这些 Sequelize 模型及其关联关系，你可以直接将其集成到你的代码库中。如果 AI 熟悉数据库约束，它甚至可能建议合适的外键设置或级联规则(如 ON DELETE CASCADE)。
 
 如果你不使用 ORM，而是直接编写原生 SQL 迁移脚本，也可以让 AI 起草迁移代码。例如：
 
@@ -30,11 +30,11 @@ AI 随后会生成相应的 JavaScript/TypeScript 代码，用于定义这些 Se
 编写一个 SQL 脚本，创建 users、projects 和 tasks 表，并设置适当的外键约束。
 \end{Verbatim}
 
-AI 将输出一段 SQL DDL（数据定义语言）脚本，你可以审查其正确性后再执行。
+AI 将输出一段 SQL DDL(数据定义语言)脚本，你可以审查其正确性后再执行。
 
 \mySubsubsection{7.2.2}{数据库查询}
 
-在将数据库集成到代码中时，你可能需要比简单 CRUD 操作更复杂的查询。例如，假设你想获取所有项目，同时包括每个项目的任务以及每项任务所分配的用户——这就涉及 Project、Task 和 User 三张表的连接（join）。你可以这样向 AI 提示：
+在将数据库集成到代码中时，你可能需要比简单 CRUD 操作更复杂的查询。例如，假设你想获取所有项目，同时包括每个项目的任务以及每项任务所分配的用户——这就涉及 Project、Task 和 User 三张表的连接(join)。你可以这样向 AI 提示：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
 编写一条 SQL 查询，用于检索所有项目及其对应的任务，并包含每项任务所分配用户的姓名。
@@ -48,7 +48,7 @@ AI 就会为你生成相应的 SQL JOIN 查询语句。
 使用 Sequelize 获取所有项目，同时加载其关联的任务，以及每项任务对应的用户信息。
 \end{Verbatim}
 
-AI 可能会返回类似如下的代码，其中使用了 ORM 的关联加载机制（例如通过 include 选项）：
+AI 可能会返回类似如下的代码，其中使用了 ORM 的关联加载机制(例如通过 include 选项)：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
 include: [Task, { model: User, as: 'assignedUser' }]
@@ -56,11 +56,11 @@ include: [Task, { model: User, as: 'assignedUser' }]
 
 \mySubsubsection{7.2.3}{检验人工智能生成的查询语句}
 
-数据库操作需要仔细验证，以确保 AI 生成的代码与你实际的数据库模式一致，并维护数据完整性。AI 无法自动知晓你具体的表名、字段名或关系结构，除非你在提示（prompt）中明确提供这些信息。即使所使用的 AI 模型具备对话记忆能力，在涉及复杂数据库操作的每次提问中，你仍应显式包含相关的模式细节，以确保生成结果的准确性。这种显式说明的做法，能有效避免一个常见问题：AI 生成的查询引用了通用字段名（如 user\_id），而你的实际模式中使用的是 userId 或 customer\_ref 等不同命名。
+数据库操作需要仔细验证，以确保 AI 生成的代码与你实际的数据库模式一致，并维护数据完整性。AI 无法自动知晓你具体的表名、字段名或关系结构，除非你在提示(prompt)中明确提供这些信息。即使所使用的 AI 模型具备对话记忆能力，在涉及复杂数据库操作的每次提问中，你仍应显式包含相关的模式细节，以确保生成结果的准确性。这种显式说明的做法，能有效避免一个常见问题：AI 生成的查询引用了通用字段名(如 user\_id)，而你的实际模式中使用的是 userId 或 customer\_ref 等不同命名。
 
-性能考量通常也需要人工介入。尽管 AI 模型理解主键、连接（join）等基本数据库概念，但它们通常不会主动建议性能优化措施，例如在频繁查询的字段上添加索引，或分析查询执行计划。因此，你需要自行审查 AI 生成的查询是否高效，尤其是那些会频繁执行或作用于大数据集的操作。
+性能考量通常也需要人工介入。尽管 AI 模型理解主键、连接(join)等基本数据库概念，但它们通常不会主动建议性能优化措施，例如在频繁查询的字段上添加索引，或分析查询执行计划。因此，你需要自行审查 AI 生成的查询是否高效，尤其是那些会频繁执行或作用于大数据集的操作。
 
-数据一致性规则是另一个需要明确指定的关键领域。在实现删除操作时，务必清晰定义你期望的级联行为。例如，当删除一条 Project 记录时，你必须决定：是让数据库通过级联删除（cascade delete）自动移除所有关联的 Task 记录，还是由应用程序逻辑来处理这些清理工作。你应该向 AI 明确传达这些业务规则，例如：
+数据一致性规则是另一个需要明确指定的关键领域。在实现删除操作时，务必清晰定义你期望的级联行为。例如，当删除一条 Project 记录时，你必须决定：是让数据库通过级联删除(cascade delete)自动移除所有关联的 Task 记录，还是由应用程序逻辑来处理这些清理工作。你应该向 AI 明确传达这些业务规则，例如：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
 当项目被删除时，配置数据库级联删除所有相关任务。
