@@ -34,7 +34,7 @@ AI 将输出一段 SQL DDL(数据定义语言)脚本，你可以审查其正确�
 
 \mySubsubsection{7.2.2}{数据库查询}
 
-在将数据库集成到代码中时，你可能需要比简单 CRUD 操作更复杂的查询。例如，假设你想获取所有项目，同时包括每个项目的任务以及每项任务所分配的用户——这就涉及 Project、Task 和 User 三张表的连接(join)。你可以这样向 AI 提示：
+在将数据库集成到代码中时，你可能需要比简单 CRUD 操作更复杂的查询。例如，假设你想获取所有项目，同时包括每个项目的任务以及每项任务所分配的用户 --- 这就涉及 Project、Task 和 User 三张表的连接(join)。你可以这样向 AI 提示：
 
 \begin{Verbatim}[breaklines=true, breakanywhere=false, breaksymbol={}]
 编写一条 SQL 查询，用于检索所有项目及其对应的任务，并包含每项任务所分配用户的姓名。
